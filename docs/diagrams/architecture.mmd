@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph browser["Browser"]
+        direction TB
+        UI["React app<br/>companies, users, customers,<br/>leads, audit log"]
+        Client["api.js<br/>adds the token and<br/>refreshes it when it expires"]
+        UI --> Client
+    end
+    subgraph django["Django REST Framework"]
+        direction TB
+        Auth["Authentication<br/>JWT gives the user; role and<br/>tenant come from the database"]
+        Role["Role check<br/>Super Admin, Tenant Admin, Employee"]
+        Scope["Tenant filter<br/>only rows of the user's own tenant"]
+        Serial["Validation<br/>refuses a tenant in the data,<br/>checks references"]
+        Audit["Save<br/>the change and its audit entry together"]
+        Auth --> Role --> Scope --> Serial --> Audit
+    end
+    subgraph pg["PostgreSQL, one shared schema"]
+        direction TB
+        Tables[("tenant, user, customer,<br/>lead, audit log")]
+        Keys["Composite foreign keys<br/>block links between tenants"]
+        Trigger["Trigger<br/>keeps the audit log append-only"]
+        Tables --- Keys --- Trigger
+    end
+    browser -->|"JSON with<br/>Bearer token"| django
+    django -->|"one transaction<br/>per request"| pg

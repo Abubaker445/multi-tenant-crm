@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant U as React app
+    participant A as Django API
+    participant D as PostgreSQL
+    U->>A: PATCH /customers/{id}/ with access token
+    A->>A: Check signature and expiry
+    A->>D: Load user with role and tenant
+    alt Token invalid, or user deactivated
+        A-->>U: 401
+    else Tenant deactivated, or role not allowed
+        A-->>U: 403
+    end
+    A->>D: Lock the row where id and tenant_id match
+    alt Missing, or belongs to another tenant
+        A-->>U: 404
+    end
+    A->>A: Validate, refuse any tenant in the data
+    A->>D: Save the change
+    A->>D: Add the audit entry
+    D-->>A: Commit both, or neither
+    A-->>U: 200 with the updated customer
