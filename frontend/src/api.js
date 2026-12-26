@@ -95,10 +95,27 @@ export async function signIn(credentials) {
 }
 
 export async function signOut() {
-  const token = sessionStorage.getItem(KEY);
-  // Sign out here even if the server cannot be told.
-  await api("/auth/logout/", { method: "POST", body: { refresh: token } }).catch(() => {});
-  clear();
+  if (!hasSession()) {
+    clear();
+    return;
+  }
+  try {
+    // Refresh before reading the token so we revoke the current key after rotation.
+    if (!access) await refresh();
+    const logout = () =>
+      send("/auth/logout/", { method: "POST", body: { refresh: sessionStorage.getItem(KEY) } });
+    try {
+      await logout();
+    } catch (error) {
+      if (error.status !== 401 || !hasSession()) throw error;
+      await refresh();
+      await logout();
+    }
+  } catch {
+    // Sign out here even if the server cannot be told.
+  } finally {
+    clear();
+  }
 }
 
 export function query(params) {
