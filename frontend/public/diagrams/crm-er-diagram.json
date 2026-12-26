@@ -1,0 +1,1050 @@
+{
+  "version": "33.0.9",
+  "pages": [
+    {
+      "id": "er",
+      "name": "ER Diagram",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "TENANT",
+          "type": "node",
+          "parent": "1",
+          "label": "TENANT"
+        },
+        {
+          "id": "c2",
+          "type": "node",
+          "parent": "TENANT",
+          "label": "uuid"
+        },
+        {
+          "id": "c3",
+          "type": "node",
+          "parent": "TENANT",
+          "label": "id"
+        },
+        {
+          "id": "c4",
+          "type": "node",
+          "parent": "TENANT",
+          "label": "PK"
+        },
+        {
+          "id": "c5",
+          "type": "node",
+          "parent": "TENANT",
+          "label": "string"
+        },
+        {
+          "id": "c6",
+          "type": "node",
+          "parent": "TENANT",
+          "label": "name"
+        },
+        {
+          "id": "c7",
+          "type": "node",
+          "parent": "TENANT"
+        },
+        {
+          "id": "c8",
+          "type": "node",
+          "parent": "TENANT",
+          "label": "string"
+        },
+        {
+          "id": "c9",
+          "type": "node",
+          "parent": "TENANT",
+          "label": "slug"
+        },
+        {
+          "id": "c10",
+          "type": "node",
+          "parent": "TENANT",
+          "label": "UK"
+        },
+        {
+          "id": "c11",
+          "type": "node",
+          "parent": "TENANT",
+          "label": "bool"
+        },
+        {
+          "id": "c12",
+          "type": "node",
+          "parent": "TENANT",
+          "label": "is_active"
+        },
+        {
+          "id": "c13",
+          "type": "node",
+          "parent": "TENANT"
+        },
+        {
+          "id": "USER",
+          "type": "node",
+          "parent": "1",
+          "label": "USER"
+        },
+        {
+          "id": "c15",
+          "type": "node",
+          "parent": "USER",
+          "label": "uuid"
+        },
+        {
+          "id": "c16",
+          "type": "node",
+          "parent": "USER",
+          "label": "id"
+        },
+        {
+          "id": "c17",
+          "type": "node",
+          "parent": "USER",
+          "label": "PK"
+        },
+        {
+          "id": "c18",
+          "type": "node",
+          "parent": "USER"
+        },
+        {
+          "id": "c19",
+          "type": "node",
+          "parent": "USER",
+          "label": "uuid"
+        },
+        {
+          "id": "c20",
+          "type": "node",
+          "parent": "USER",
+          "label": "tenant_id"
+        },
+        {
+          "id": "c21",
+          "type": "node",
+          "parent": "USER",
+          "label": "FK"
+        },
+        {
+          "id": "c22",
+          "type": "node",
+          "parent": "USER",
+          "label": "null only for super_admin"
+        },
+        {
+          "id": "c23",
+          "type": "node",
+          "parent": "USER",
+          "label": "string"
+        },
+        {
+          "id": "c24",
+          "type": "node",
+          "parent": "USER",
+          "label": "email"
+        },
+        {
+          "id": "c25",
+          "type": "node",
+          "parent": "USER"
+        },
+        {
+          "id": "c26",
+          "type": "node",
+          "parent": "USER",
+          "label": "unique per tenant"
+        },
+        {
+          "id": "c27",
+          "type": "node",
+          "parent": "USER",
+          "label": "string"
+        },
+        {
+          "id": "c28",
+          "type": "node",
+          "parent": "USER",
+          "label": "full_name"
+        },
+        {
+          "id": "c29",
+          "type": "node",
+          "parent": "USER"
+        },
+        {
+          "id": "c30",
+          "type": "node",
+          "parent": "USER"
+        },
+        {
+          "id": "c31",
+          "type": "node",
+          "parent": "USER",
+          "label": "string"
+        },
+        {
+          "id": "c32",
+          "type": "node",
+          "parent": "USER",
+          "label": "role"
+        },
+        {
+          "id": "c33",
+          "type": "node",
+          "parent": "USER"
+        },
+        {
+          "id": "c34",
+          "type": "node",
+          "parent": "USER",
+          "label": "super_admin, tenant_admin, employee"
+        },
+        {
+          "id": "c35",
+          "type": "node",
+          "parent": "USER",
+          "label": "string"
+        },
+        {
+          "id": "c36",
+          "type": "node",
+          "parent": "USER",
+          "label": "password"
+        },
+        {
+          "id": "c37",
+          "type": "node",
+          "parent": "USER"
+        },
+        {
+          "id": "c38",
+          "type": "node",
+          "parent": "USER",
+          "label": "hash"
+        },
+        {
+          "id": "c39",
+          "type": "node",
+          "parent": "USER",
+          "label": "bool"
+        },
+        {
+          "id": "c40",
+          "type": "node",
+          "parent": "USER",
+          "label": "is_active"
+        },
+        {
+          "id": "c41",
+          "type": "node",
+          "parent": "USER"
+        },
+        {
+          "id": "c42",
+          "type": "node",
+          "parent": "USER"
+        },
+        {
+          "id": "AUDIT_LOG",
+          "type": "node",
+          "parent": "1",
+          "label": "AUDIT_LOG"
+        },
+        {
+          "id": "c44",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "bigint"
+        },
+        {
+          "id": "c45",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "id"
+        },
+        {
+          "id": "c46",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "PK"
+        },
+        {
+          "id": "c47",
+          "type": "node",
+          "parent": "AUDIT_LOG"
+        },
+        {
+          "id": "c48",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "uuid"
+        },
+        {
+          "id": "c49",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "tenant_id"
+        },
+        {
+          "id": "c50",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "FK"
+        },
+        {
+          "id": "c51",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "null for platform actions"
+        },
+        {
+          "id": "c52",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "uuid"
+        },
+        {
+          "id": "c53",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "actor_id"
+        },
+        {
+          "id": "c54",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "FK"
+        },
+        {
+          "id": "c55",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "same tenant"
+        },
+        {
+          "id": "c56",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "string"
+        },
+        {
+          "id": "c57",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "action"
+        },
+        {
+          "id": "c58",
+          "type": "node",
+          "parent": "AUDIT_LOG"
+        },
+        {
+          "id": "c59",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "create, update, delete"
+        },
+        {
+          "id": "c60",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "string"
+        },
+        {
+          "id": "c61",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "entity_type"
+        },
+        {
+          "id": "c62",
+          "type": "node",
+          "parent": "AUDIT_LOG"
+        },
+        {
+          "id": "c63",
+          "type": "node",
+          "parent": "AUDIT_LOG"
+        },
+        {
+          "id": "c64",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "uuid"
+        },
+        {
+          "id": "c65",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "entity_id"
+        },
+        {
+          "id": "c66",
+          "type": "node",
+          "parent": "AUDIT_LOG"
+        },
+        {
+          "id": "c67",
+          "type": "node",
+          "parent": "AUDIT_LOG"
+        },
+        {
+          "id": "c68",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "json"
+        },
+        {
+          "id": "c69",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "changes"
+        },
+        {
+          "id": "c70",
+          "type": "node",
+          "parent": "AUDIT_LOG"
+        },
+        {
+          "id": "c71",
+          "type": "node",
+          "parent": "AUDIT_LOG"
+        },
+        {
+          "id": "c72",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "datetime"
+        },
+        {
+          "id": "c73",
+          "type": "node",
+          "parent": "AUDIT_LOG",
+          "label": "created_at"
+        },
+        {
+          "id": "c74",
+          "type": "node",
+          "parent": "AUDIT_LOG"
+        },
+        {
+          "id": "c75",
+          "type": "node",
+          "parent": "AUDIT_LOG"
+        },
+        {
+          "id": "CUSTOMER",
+          "type": "node",
+          "parent": "1",
+          "label": "CUSTOMER"
+        },
+        {
+          "id": "c77",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "uuid"
+        },
+        {
+          "id": "c78",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "id"
+        },
+        {
+          "id": "c79",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "PK"
+        },
+        {
+          "id": "c80",
+          "type": "node",
+          "parent": "CUSTOMER"
+        },
+        {
+          "id": "c81",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "uuid"
+        },
+        {
+          "id": "c82",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "tenant_id"
+        },
+        {
+          "id": "c83",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "FK"
+        },
+        {
+          "id": "c84",
+          "type": "node",
+          "parent": "CUSTOMER"
+        },
+        {
+          "id": "c85",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "string"
+        },
+        {
+          "id": "c86",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "name"
+        },
+        {
+          "id": "c87",
+          "type": "node",
+          "parent": "CUSTOMER"
+        },
+        {
+          "id": "c88",
+          "type": "node",
+          "parent": "CUSTOMER"
+        },
+        {
+          "id": "c89",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "string"
+        },
+        {
+          "id": "c90",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "email"
+        },
+        {
+          "id": "c91",
+          "type": "node",
+          "parent": "CUSTOMER"
+        },
+        {
+          "id": "c92",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "unique per tenant if set"
+        },
+        {
+          "id": "c93",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "string"
+        },
+        {
+          "id": "c94",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "phone"
+        },
+        {
+          "id": "c95",
+          "type": "node",
+          "parent": "CUSTOMER"
+        },
+        {
+          "id": "c96",
+          "type": "node",
+          "parent": "CUSTOMER"
+        },
+        {
+          "id": "c97",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "string"
+        },
+        {
+          "id": "c98",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "company"
+        },
+        {
+          "id": "c99",
+          "type": "node",
+          "parent": "CUSTOMER"
+        },
+        {
+          "id": "c100",
+          "type": "node",
+          "parent": "CUSTOMER"
+        },
+        {
+          "id": "c101",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "string"
+        },
+        {
+          "id": "c102",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "notes"
+        },
+        {
+          "id": "c103",
+          "type": "node",
+          "parent": "CUSTOMER"
+        },
+        {
+          "id": "c104",
+          "type": "node",
+          "parent": "CUSTOMER"
+        },
+        {
+          "id": "c105",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "uuid"
+        },
+        {
+          "id": "c106",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "created_by_id"
+        },
+        {
+          "id": "c107",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "FK"
+        },
+        {
+          "id": "c108",
+          "type": "node",
+          "parent": "CUSTOMER",
+          "label": "same tenant"
+        },
+        {
+          "id": "LEAD",
+          "type": "node",
+          "parent": "1",
+          "label": "LEAD"
+        },
+        {
+          "id": "c110",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "uuid"
+        },
+        {
+          "id": "c111",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "id"
+        },
+        {
+          "id": "c112",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "PK"
+        },
+        {
+          "id": "c113",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c114",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "uuid"
+        },
+        {
+          "id": "c115",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "tenant_id"
+        },
+        {
+          "id": "c116",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "FK"
+        },
+        {
+          "id": "c117",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c118",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "string"
+        },
+        {
+          "id": "c119",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "title"
+        },
+        {
+          "id": "c120",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c121",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c122",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "uuid"
+        },
+        {
+          "id": "c123",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "customer_id"
+        },
+        {
+          "id": "c124",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "FK"
+        },
+        {
+          "id": "c125",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "same tenant, optional"
+        },
+        {
+          "id": "c126",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "uuid"
+        },
+        {
+          "id": "c127",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "assigned_to_id"
+        },
+        {
+          "id": "c128",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "FK"
+        },
+        {
+          "id": "c129",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "same tenant, optional"
+        },
+        {
+          "id": "c130",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "string"
+        },
+        {
+          "id": "c131",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "contact_name"
+        },
+        {
+          "id": "c132",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c133",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c134",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "string"
+        },
+        {
+          "id": "c135",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "contact_email"
+        },
+        {
+          "id": "c136",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c137",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c138",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "string"
+        },
+        {
+          "id": "c139",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "contact_phone"
+        },
+        {
+          "id": "c140",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c141",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c142",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "string"
+        },
+        {
+          "id": "c143",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "source"
+        },
+        {
+          "id": "c144",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c145",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c146",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "string"
+        },
+        {
+          "id": "c147",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "status"
+        },
+        {
+          "id": "c148",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c149",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "new, contacted, qualified, won, lost"
+        },
+        {
+          "id": "c150",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "decimal"
+        },
+        {
+          "id": "c151",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "estimated_value"
+        },
+        {
+          "id": "c152",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c153",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c154",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "string"
+        },
+        {
+          "id": "c155",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "notes"
+        },
+        {
+          "id": "c156",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c157",
+          "type": "node",
+          "parent": "LEAD"
+        },
+        {
+          "id": "c158",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "uuid"
+        },
+        {
+          "id": "c159",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "created_by_id"
+        },
+        {
+          "id": "c160",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "FK"
+        },
+        {
+          "id": "c161",
+          "type": "node",
+          "parent": "LEAD",
+          "label": "same tenant"
+        },
+        {
+          "id": "e162",
+          "type": "edge",
+          "parent": "1",
+          "source": "TENANT",
+          "target": "AUDIT_LOG"
+        },
+        {
+          "id": "c163",
+          "type": "node",
+          "parent": "1",
+          "label": "scopes"
+        },
+        {
+          "id": "e164",
+          "type": "edge",
+          "parent": "1",
+          "source": "TENANT",
+          "target": "USER"
+        },
+        {
+          "id": "c165",
+          "type": "node",
+          "parent": "1",
+          "label": "employs"
+        },
+        {
+          "id": "e166",
+          "type": "edge",
+          "parent": "1",
+          "source": "TENANT",
+          "target": "CUSTOMER"
+        },
+        {
+          "id": "c167",
+          "type": "node",
+          "parent": "1",
+          "label": "owns"
+        },
+        {
+          "id": "e168",
+          "type": "edge",
+          "parent": "1",
+          "source": "TENANT",
+          "target": "LEAD"
+        },
+        {
+          "id": "c169",
+          "type": "node",
+          "parent": "1",
+          "label": "owns"
+        },
+        {
+          "id": "e170",
+          "type": "edge",
+          "parent": "1",
+          "source": "USER",
+          "target": "AUDIT_LOG"
+        },
+        {
+          "id": "c171",
+          "type": "node",
+          "parent": "1",
+          "label": "acted"
+        },
+        {
+          "id": "e172",
+          "type": "edge",
+          "parent": "1",
+          "source": "USER",
+          "target": "LEAD"
+        },
+        {
+          "id": "c173",
+          "type": "node",
+          "parent": "1",
+          "label": "is assigned"
+        },
+        {
+          "id": "e174",
+          "type": "edge",
+          "parent": "1",
+          "source": "USER",
+          "target": "LEAD"
+        },
+        {
+          "id": "c175",
+          "type": "node",
+          "parent": "1",
+          "label": "created"
+        },
+        {
+          "id": "e176",
+          "type": "edge",
+          "parent": "1",
+          "source": "USER",
+          "target": "CUSTOMER"
+        },
+        {
+          "id": "c177",
+          "type": "node",
+          "parent": "1",
+          "label": "created"
+        },
+        {
+          "id": "e178",
+          "type": "edge",
+          "parent": "1",
+          "source": "CUSTOMER",
+          "target": "LEAD"
+        },
+        {
+          "id": "c179",
+          "type": "node",
+          "parent": "1",
+          "label": "has"
+        }
+      ]
+    }
+  ]
+}

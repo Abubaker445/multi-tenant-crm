@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import JsonErDiagram from "./ErDiagram.jsx";
+
 const ROLE_TABLE = [
   ["Manage companies", "Yes", "No", "No"],
   ["Manage the company's users", "No", "Yes", "No"],
@@ -136,33 +138,13 @@ export function ErDiagram() {
       <p>
         Five tables. Users, customers, leads and audit entries each carry a <code>tenant_id</code>.
       </p>
-      <Diagram
-        src="/diagrams/er-diagram.svg"
-        width={1500}
-        alt="Entity relationship diagram of tenant, user, customer, lead and audit log. The relationships are listed below."
-      />
+      <JsonErDiagram src="/diagrams/crm-er-diagram.json" />
       <h2>Relationships</h2>
       <ul>
         <li>A tenant has many users, customers, leads and audit entries.</li>
         <li>A customer can have many leads. A lead can exist before there is a customer.</li>
         <li>A lead can be assigned to one user. Each customer and lead records who created it.</li>
         <li>Each audit entry records the user who made the change.</li>
-      </ul>
-      <h2>Rules the database enforces</h2>
-      <ul>
-        <li>
-          <strong>Same company only.</strong> A lead's customer, assignee and author must belong to
-          the lead's tenant. The foreign keys include <code>tenant_id</code>.
-        </li>
-        <li>
-          <strong>Emails are unique within a company</strong>, for users and for customers.
-        </li>
-        <li>
-          <strong>Only a Super Admin has no tenant.</strong> Every other user must have one.
-        </li>
-        <li>
-          <strong>Audit entries are permanent.</strong> A trigger refuses to change or delete them.
-        </li>
       </ul>
     </article>
   );

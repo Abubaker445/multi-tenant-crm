@@ -476,11 +476,15 @@ dd {
   padding: 1rem;
   border: 1px solid var(--line);
 }
-.canvas img {
+.canvas img,
+.canvas .er-svg {
   display: block;
-  width: 62rem;
+  width: 100%;
   max-width: 100%;
   margin: 0 auto;
+}
+.canvas img {
+  width: 62rem;
 }
 .plain tbody th {
   color: inherit;
