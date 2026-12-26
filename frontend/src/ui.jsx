@@ -42,7 +42,6 @@ export function ListTools({ list, label, children }) {
   );
 }
 
-/** Shows errors, loading and empty states, and the pager under the table. */
 export function ListBody({ list, empty, children }) {
   return (
     <>
@@ -71,7 +70,6 @@ export function ListBody({ list, empty, children }) {
   );
 }
 
-/** A side panel. The browser's own dialog keeps focus inside and closes on Escape. */
 export function Panel({ title, onClose, children }) {
   const dialog = useRef(null);
   useEffect(() => {
@@ -94,7 +92,6 @@ export function Alert({ error }) {
   );
 }
 
-/** Buttons that show which of several filter values is active. */
 export function Tabs({ label, options, value, onChange }) {
   return (
     <div className="tabs" role="group" aria-label={label}>
@@ -107,7 +104,6 @@ export function Tabs({ label, options, value, onChange }) {
   );
 }
 
-/** Asks for a second click before doing something that is hard to take back. */
 export function ConfirmButton({ children, confirm, onConfirm, ...props }) {
   const [asking, setAsking] = useState(false);
   return (
@@ -125,11 +121,7 @@ export function ConfirmButton({ children, confirm, onConfirm, ...props }) {
   );
 }
 
-/**
- * Create or edit one record in a side panel.
- * An edit loads the record again first, so it starts from current values, and sends only
- * the fields that changed, so it never overwrites the rest.
- */
+// Side-panel create/edit form; re-fetches on edit and PATCHes only changed fields.
 export function RecordPanel({
   title,
   path,

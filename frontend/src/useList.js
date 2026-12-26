@@ -4,7 +4,6 @@ import { api, query } from "./api.js";
 
 const PAGE_SIZE = 20;
 
-/** One page of a list endpoint, with search, filters and reload. */
 export function useList(path, filters = {}) {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -14,7 +13,7 @@ export function useList(path, filters = {}) {
 
   useEffect(() => {
     const controller = new AbortController();
-    // The short delay keeps typing in the search box from sending a request per key.
+    // Debounce search input requests.
     const timer = setTimeout(async () => {
       try {
         const data = await api(`${path}${params}`, { signal: controller.signal });
@@ -22,7 +21,7 @@ export function useList(path, filters = {}) {
           setState({ rows: data.results, count: data.count, error: null });
       } catch (error) {
         if (controller.signal.aborted) return;
-        // Deleting the last row of the last page leaves that page missing.
+        // Step back a page if deleting the last item left the current page empty.
         if (error.status === 404 && page > 1) setPage(page - 1);
         else setState((old) => ({ ...old, error }));
       }

@@ -19,7 +19,6 @@ function clean({ password, is_active, email, ...rest }) {
   };
 }
 
-/** Tenant Admin: the people in the company. */
 export default function Users({ me, reloadMe }) {
   const [role, setRole] = useState("");
   const list = useList(PATH, { role });

@@ -1,6 +1,4 @@
-// All server access goes through here.
-// The access token lives in memory. The refresh token is in sessionStorage, so a page
-// reload keeps the session and closing the tab ends it.
+// Keep access token in memory; persist refresh token in sessionStorage for tab-scoped reloads.
 
 const BASE = "/api/v1";
 const KEY = "crm.refresh";
@@ -55,7 +53,7 @@ function clear(message) {
   onSignedOut(message);
 }
 
-// Each refresh token works once, so parallel requests must share a single refresh.
+// Deduplicate concurrent refreshes since refresh tokens rotate on each use.
 function refresh() {
   refreshing ??= (async () => {
     access = null;
@@ -112,7 +110,7 @@ export async function signOut() {
       await logout();
     }
   } catch {
-    // Sign out here even if the server cannot be told.
+    // Clear local session even if the logout request fails.
   } finally {
     clear();
   }

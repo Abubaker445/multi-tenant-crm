@@ -8,7 +8,7 @@ class BaseModel(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-    # Fields copied into audit entries. Never list secrets here.
+    # Fields included in audit snapshots (never add secret fields here).
     AUDIT_FIELDS: tuple[str, ...] = ()
 
     class Meta:
@@ -22,7 +22,7 @@ class TenantOwnedModel(BaseModel):
     them, so those references can use a composite (tenant_id, x_id) foreign key.
     """
 
-    # The composite indexes on each table start with tenant, so a separate one is redundant.
+    # Covered by composite indexes starting with tenant.
     tenant = models.ForeignKey(
         "tenants.Tenant", on_delete=models.PROTECT, related_name="+", db_index=False
     )

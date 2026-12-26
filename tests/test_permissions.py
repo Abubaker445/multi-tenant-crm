@@ -1,4 +1,4 @@
-"""Mandatory: the role matrix, plus the rules around administrators."""
+"""Role permissions and administrator safeguards."""
 
 from concurrent.futures import ThreadPoolExecutor
 

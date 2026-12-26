@@ -148,7 +148,7 @@ textarea,
   font-weight: 600;
 }
 
-/* The band carries the company's colour. Everything below it stays neutral. */
+/* Header band tinted by the active tenant hue. */
 .band {
   display: flex;
   align-items: end;

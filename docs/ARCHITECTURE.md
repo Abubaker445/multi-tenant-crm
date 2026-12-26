@@ -74,7 +74,7 @@ Existence is treated as information too. Foreign IDs in filters, references and 
 | Decision | Reason |
 |---|---|
 | Login takes a tenant slug, email and password | Emails are unique per tenant. A globally unique email would tell a Tenant Admin that an address is registered with another company. The slug only selects where to look for the credentials; it grants nothing. |
-| Super Admin has no access to tenant data | The role matrix says "No" for users, customers, leads and audit logs. The one exception is creating a tenant's first administrator, which is refused once the tenant has one. |
+| Super Admin has no access to tenant data | Super Admins only manage tenants and bootstrap each tenant's first admin, not tenant data. |
 | Tenants and users are deactivated, not deleted | History and audit entries keep pointing at real rows. |
 | A tenant keeps at least one active administrator | Otherwise it would lock itself out, as the Super Admin cannot manage its users. |
 | A customer with leads cannot be deleted (409) | Deleting leads silently would lose sales history. |
@@ -90,6 +90,6 @@ Indexes on tenant-owned tables start with `tenant_id`, matching the filter that 
 ## Known limits
 
 - Text search uses `ILIKE '%term%'`, which scans the tenant's rows. For large tenants, add a `pg_trgm` index.
-- The login limit counts in process memory, so each worker counts separately. A shared cache would fix that; Redis is out of scope here.
+- The login limit counts in process memory, so each worker counts separately. Use a shared cache (such as Redis) when running multiple workers.
 - Row-level security in PostgreSQL would add a layer for reads. It was left out because it needs a separate database role and per-request session state.
-- There is no endpoint for reading platform audit entries, because the assignment does not define one.
+- Platform audit entries are recorded in the database but do not yet have an API endpoint.

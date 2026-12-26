@@ -10,7 +10,7 @@ import Login from "./Login.jsx";
 import Tenants from "./Tenants.jsx";
 import Users, { ROLES } from "./Users.jsx";
 
-// Hiding a page is only for convenience. The API checks every request itself.
+// UI role checks only control navigation; the API enforces permissions.
 const PAGES = {
   companies: { label: "Companies", page: Tenants, roles: ["super_admin"] },
   leads: { label: "Leads", page: Leads, roles: ["tenant_admin", "employee"] },
@@ -18,13 +18,13 @@ const PAGES = {
   users: { label: "Users", page: Users, roles: ["tenant_admin"] },
   audit: { label: "Audit log", page: AuditLog, roles: ["tenant_admin"] },
 };
-// Readable without signing in, so the links can be shared.
+// Public documentation routes (accessible without signing in).
 const DOCS = {
   architecture: { label: "Architecture", page: Architecture },
   "er-diagram": { label: "ER diagram", page: ErDiagram },
 };
 
-// Each company gets its own colour, so it is always clear whose data is on screen.
+// Derive a consistent accent color per tenant slug.
 function tenantHue(slug) {
   let hash = 0;
   for (const char of slug) hash = (hash * 31 + char.charCodeAt(0)) % 360;
@@ -81,7 +81,7 @@ export default function App() {
     if (!me) return <Login notice={notice} onSignedIn={loadMe} />;
     if (route === "account") Page = Account;
     else {
-      // An unknown page, or one this role cannot open, falls back to the role's first page.
+      // Fall back to the first route allowed for the current role.
       const found = links.find(([name]) => name === route) || links[0];
       current = found[0];
       Page = found[1].page;

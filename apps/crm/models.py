@@ -48,7 +48,7 @@ class Lead(TenantOwnedModel):
         WON = "won", "Won"
         LOST = "lost", "Lost"
 
-    # Won is final. A lost lead can be picked up again.
+    # Won is terminal; lost leads can be reopened to contacted.
     TRANSITIONS = {
         Status.NEW: {Status.CONTACTED, Status.LOST},
         Status.CONTACTED: {Status.QUALIFIED, Status.LOST},

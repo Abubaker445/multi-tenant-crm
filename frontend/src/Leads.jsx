@@ -12,7 +12,7 @@ const STATUSES = {
   won: "Won",
   lost: "Lost",
 };
-// Same rules as Lead.TRANSITIONS on the server, which has the final say.
+// Matches Lead.TRANSITIONS in the backend.
 const NEXT = {
   new: ["contacted", "lost"],
   contacted: ["qualified", "lost"],
@@ -27,7 +27,7 @@ function clean({ customer, assigned_to, estimated_value, ...rest }) {
     ...rest,
     customer: customer || null,
     assigned_to: assigned_to || null,
-    // The API returns "2500.00"; match that so an untouched value is not seen as a change.
+    // Match backend decimal formatting ("2500.00") to avoid false dirty diffs.
     estimated_value: estimated_value ? Number(estimated_value).toFixed(2) : null,
   };
 }
@@ -224,10 +224,7 @@ function LeadFields({ me, record, errors }) {
   );
 }
 
-/**
- * Only a Tenant Admin may list users, so an employee can pick themselves or keep
- * whoever is already assigned.
- */
+// Only Tenant Admins can fetch the user list; employees see themselves and the current assignee.
 function useAssignees(me, record) {
   const [users, setUsers] = useState([]);
   useEffect(() => {
@@ -244,7 +241,7 @@ function useAssignees(me, record) {
         more = data.next !== null;
       }
       setUsers(all);
-    })().catch(() => {}); // Still usable without the list: yourself and the current assignee.
+    })().catch(() => {}); // Fall back to the current user and existing assignee.
     return () => controller.abort();
   }, [me.role]);
 
@@ -255,7 +252,6 @@ function useAssignees(me, record) {
   return [...people];
 }
 
-/** Searches on the server, so it works however many customers there are. */
 function CustomerPicker({ record, error }) {
   const [selected, setSelected] = useState(
     record?.customer ? { id: record.customer, name: record.customer_name } : null,

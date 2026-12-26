@@ -10,7 +10,7 @@ class TenantSerializer(serializers.ModelSerializer):
         read_only_fields = ["is_active"]
 
     def to_internal_value(self, data):
-        # Lower-case before the uniqueness check, so "Acme" and "acme" cannot coexist.
+        # Lowercase slug before checking uniqueness.
         if isinstance(data, dict) and isinstance(data.get("slug"), str):
             data = {**data, "slug": data["slug"].lower()}
         return super().to_internal_value(data)

@@ -124,12 +124,12 @@ class UserViewSet(TenantModelViewSet):
             user,
             before=before,
             after=snapshot(user),
-            # The fact is recorded, the value never is.
+            # Don't store the raw password in the audit entry.
             extra={"password": {"changed": True}} if password_changed else None,
         )
 
     def _require_another_admin(self, user):
-        # The tenant lock makes two admins demoting each other run one after the other.
+        # Lock the tenant row to serialize concurrent admin demotions.
         Tenant.objects.select_for_update(no_key=True).get(pk=user.tenant_id)
         others = User.objects.filter(
             tenant_id=user.tenant_id, role=User.Role.TENANT_ADMIN, is_active=True

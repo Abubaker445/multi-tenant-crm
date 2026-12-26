@@ -22,7 +22,6 @@ const toSlug = (name) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-/** Super Admin: companies, their status and their first administrator. */
 export default function Tenants() {
   const [active, setActive] = useState("");
   const list = useList(PATH, { is_active: active });
@@ -116,7 +115,7 @@ export default function Tenants() {
           id={open === "new" ? null : open}
           onClose={() => setOpen(null)}
           onDone={(text, tenant) => {
-            // A new company is unusable without an administrator, so ask for one next.
+            // Prompt for the initial admin immediately after creating a company.
             if (open === "new") setAdminFor(tenant);
             setOpen(null);
             setMessage({ text });

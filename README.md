@@ -48,7 +48,7 @@ Open http://localhost:5173 and sign in with a demo account below. A company's us
 | Architecture | `#/architecture` | Anyone, no sign-in | |
 | ER diagram | `#/er-diagram` | Anyone, no sign-in | |
 
-Vite forwards `/api` to Django (set `API_URL` to change the address), so no CORS setup is needed. The diagrams are drawn from the Mermaid files in `docs/diagrams/`.
+Vite forwards `/api` to Django (set `API_URL` to change the address), so no CORS setup is needed. Architecture diagrams are drawn from the Mermaid files in `docs/diagrams/`; the ER diagram loads from `frontend/public/diagrams/crm-er-diagram.json`.
 
 Role checks in the UI only hide what a user cannot do. The API enforces every rule.
 
@@ -114,7 +114,7 @@ pytest
 
 The tests need PostgreSQL, because the composite foreign keys and triggers are part of what is tested. The database user must be allowed to create databases.
 
-| Mandatory scenario | Test |
+| Scenario | Test |
 |---|---|
 | Tenant A cannot read, update or delete tenant B's records | `test_tenant_isolation.py::test_foreign_record_id_behaves_like_a_missing_one` |
 | Ownership cannot be changed through payloads | `test_tenant_isolation.py::test_payload_cannot_choose_the_tenant` |
@@ -123,7 +123,7 @@ The tests need PostgreSQL, because the composite foreign keys and triggers are p
 | Invalid or expired JWTs are rejected | `test_auth.py::test_invalid_tokens_are_rejected` |
 | Foreign keys cannot cross tenants | `test_tenant_isolation.py::test_lead_cannot_reference_foreign_records`, `::test_database_refuses_cross_tenant_references` |
 
-## Demonstration
+## Postman walkthrough
 
 Import the Postman collection and run it from top to bottom against freshly seeded data. It signs in as each role, works with customers and leads, attempts cross-tenant access, reads the audit log and deactivates a tenant. Each request checks its own result.
 

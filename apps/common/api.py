@@ -1,4 +1,4 @@
-"""Building blocks that every endpoint shares. Tenant isolation lives here."""
+"""Shared DRF base classes and mixins for tenant-scoped endpoints."""
 
 from django.db import models
 from rest_framework import mixins, serializers, viewsets
@@ -8,7 +8,7 @@ from apps.audit.services import record, snapshot
 
 
 class RejectTenantFieldMixin:
-    """Refuse a client-supplied tenant instead of silently ignoring it."""
+    """Reject client-supplied tenant fields instead of silently ignoring them."""
 
     def to_internal_value(self, data):
         if isinstance(data, dict):
@@ -23,10 +23,7 @@ class RejectTenantFieldMixin:
 
 
 class TenantRelatedField(serializers.PrimaryKeyRelatedField):
-    """A foreign key that can only resolve to rows of the caller's own tenant.
-
-    Another tenant's ID produces exactly the same error as an ID that does not exist.
-    """
+    """Restrict FK lookups to the caller's tenant."""
 
     def get_queryset(self):
         request = self.context.get("request")
@@ -81,11 +78,7 @@ class AuditedWritesMixin:
 
 
 class TenantQuerysetMixin:
-    """The single place where tenant-owned rows are selected.
-
-    The tenant comes from the user row loaded for this request, never from the URL,
-    the body, a header or a JWT claim. With no tenant, nothing is visible.
-    """
+    """Filters querysets to the authenticated user's tenant (returns empty if none)."""
 
     queryset: models.QuerySet
 

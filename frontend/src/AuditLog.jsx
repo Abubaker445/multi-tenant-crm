@@ -17,7 +17,7 @@ const show = (value) => {
   return String(value);
 };
 
-// The filters are days in the user's time zone; the API expects exact moments.
+// Convert local calendar date inputs into UTC ISO timestamps for the API.
 function dayStart(value, add = 0) {
   if (!value) return "";
   const date = new Date(`${value}T00:00`);
@@ -25,7 +25,6 @@ function dayStart(value, add = 0) {
   return date.toISOString();
 }
 
-/** Tenant Admin: who changed what, and when. Read-only by design. */
 export default function AuditLog() {
   const [filters, setFilters] = useState({ action: "", type: "", from: "", to: "" });
   const [record, setRecord] = useState(null); // Limit the list to one customer, lead or user.

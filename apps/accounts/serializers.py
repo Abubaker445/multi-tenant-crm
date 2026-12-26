@@ -40,7 +40,7 @@ class UserSerializer(RejectTenantFieldMixin, serializers.ModelSerializer):
 
     def validate_email(self, value):
         value = value.lower()
-        # Looks only inside the tenant: an address used elsewhere must not be detectable.
+        # Scope uniqueness check to the current tenant so emails in other tenants aren't leaked.
         clash = User.objects.filter(tenant_id=self._tenant_id(), email=value)
         if self.instance:
             clash = clash.exclude(pk=self.instance.pk)
@@ -106,7 +106,7 @@ class LoginSerializer(serializers.Serializer):
         user = authenticate(self.context.get("request"), **attrs)
         if user is None:
             raise AuthenticationFailed("Invalid credentials.", code="invalid_credentials")
-        # Only after the password is proven, so outsiders cannot probe a tenant's state.
+        # Check tenant status after authenticating so unauthenticated callers can't probe tenants.
         ensure_tenant_active(user)
         refresh = RefreshToken.for_user(user)
         return {"access": str(refresh.access_token), "refresh": str(refresh)}

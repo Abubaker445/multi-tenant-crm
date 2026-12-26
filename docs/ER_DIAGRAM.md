@@ -66,10 +66,4 @@ erDiagram
 
 `created_at` and `updated_at` exist on every table except the audit log, which only has `created_at`.
 
-## Rules the database enforces
-
-- **Same tenant only.** A lead's customer, assignee and author, a customer's author and an audit entry's actor are composite foreign keys that include `tenant_id`.
-- **Unique within a tenant.** User emails, and customer emails when set.
-- **Role and tenant agree.** Only a Super Admin has no tenant.
-- **Valid leads.** The status must be a known one and the value cannot be negative.
-- **Permanent audit entries.** A trigger refuses UPDATE and DELETE.
+The web UI at `/#/er-diagram` renders directly from `frontend/public/diagrams/crm-er-diagram.json`.

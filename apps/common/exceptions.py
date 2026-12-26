@@ -21,8 +21,7 @@ def api_exception_handler(exc, context):
     if isinstance(exc, ProtectedError):
         exc = Conflict("This record is still referenced by other records.")
     elif isinstance(exc, IntegrityError):
-        # Validation normally catches these; what is left is races between requests.
-        # The database message is logged, never returned.
+        # Log the DB error internally rather than returning it to the client.
         logger.warning("Integrity error in %s", context["view"].__class__.__name__, exc_info=exc)
         exc = Conflict()
 
