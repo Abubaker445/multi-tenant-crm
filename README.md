@@ -7,16 +7,6 @@ A CRM backend for several independent companies on one application and one Postg
 - [OpenAPI file](docs/openapi.yaml), or Swagger UI at `/api/docs/` when running
 - [Postman collection](postman/crm.postman_collection.json)
 
-## Run with Docker
-
-```bash
-cp .env.example .env        # set SECRET_KEY, and DEBUG=True for the demo data
-docker compose up --build
-docker compose exec web python manage.py seed_demo
-```
-
-Then open http://localhost:8000/api/docs/.
-
 ## Run locally
 
 Needs Python 3.11+ and PostgreSQL 14+.
@@ -31,11 +21,13 @@ python manage.py seed_demo
 python manage.py runserver
 ```
 
+Then open http://localhost:8000/api/docs/.
+
 Outside a demo, create the first Super Admin with `python manage.py create_super_admin you@example.com`.
 
 ## Frontend
 
-Needs Node.js 22+ and the API running on port 8000, with Docker or locally.
+Needs Node.js 22+ and the API running on port 8000.
 
 ```bash
 cd frontend
