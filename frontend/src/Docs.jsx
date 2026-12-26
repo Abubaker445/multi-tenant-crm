@@ -11,22 +11,6 @@ const ROLE_TABLE = [
   ["Read the audit log", "No", "Yes", "No"],
 ];
 
-const PARTS = [
-  [
-    "frontend/",
-    "React app. Talks to the API only through src/api.js, which adds and refreshes the token.",
-  ],
-  ["config/", "Settings read from .env, and the URL routes."],
-  [
-    "apps/common/",
-    "Tenant filter, audited writes, permissions and the error format that every endpoint shares.",
-  ],
-  ["apps/tenants/", "Companies, activation and the first admin."],
-  ["apps/accounts/", "Users, sign-in and JWT authentication."],
-  ["apps/crm/", "Customers and leads."],
-  ["apps/audit/", "The append-only audit log."],
-];
-
 function Diagram({ src, alt, width }) {
   const [zoom, setZoom] = useState(false);
   return (
@@ -112,17 +96,6 @@ export function Architecture() {
         </table>
       </div>
 
-      <h2>Where the code lives</h2>
-      <dl className="facts">
-        {PARTS.map(([name, text]) => (
-          <div key={name}>
-            <dt>
-              <code>{name}</code>
-            </dt>
-            <dd>{text}</dd>
-          </div>
-        ))}
-      </dl>
       <p>
         The reasons behind each decision are in <code>docs/ARCHITECTURE.md</code>. Every endpoint is
         listed in the <a href="/api/docs/">API reference</a>.
