@@ -55,8 +55,25 @@ def test_lead_crud(a):
 def test_lead_cannot_be_assigned_to_an_inactive_user(a):
     a.employee.is_active = False
     a.employee.save()
-    response = a.as_admin.patch(f"{V1}/leads/{a.lead.pk}/", {"assigned_to": str(a.employee.pk)})
-    assert response.status_code == 400
+    body = {"title": "x", "assigned_to": str(a.employee.pk)}
+    assert a.as_admin.patch(f"{V1}/leads/{a.lead.pk}/", body).status_code == 400
+    assert a.as_admin.post(f"{V1}/leads/", body).status_code == 400
+
+
+def test_lead_keeps_an_assignee_who_was_deactivated_later(a):
+    a.lead.assigned_to = a.employee
+    a.lead.save()
+    a.employee.is_active = False
+    a.employee.save()
+    url = f"{V1}/leads/{a.lead.pk}/"
+
+    response = a.as_admin.put(url, {"title": "Renamed", "assigned_to": str(a.employee.pk)})
+    assert response.status_code == 200
+    assert response.json()["title"] == "Renamed"
+
+    # Once removed, the deactivated user cannot be assigned again.
+    assert a.as_admin.patch(url, {"assigned_to": None}).status_code == 200
+    assert a.as_admin.patch(url, {"assigned_to": str(a.employee.pk)}).status_code == 400
 
 
 @pytest.mark.parametrize("start", Lead.Status.values)

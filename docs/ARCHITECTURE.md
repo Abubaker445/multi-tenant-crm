@@ -92,4 +92,5 @@ Indexes on tenant-owned tables start with `tenant_id`, matching the filter that 
 - Text search uses `ILIKE '%term%'`, which scans the tenant's rows. For large tenants, add a `pg_trgm` index.
 - The login limit counts in process memory, so each worker counts separately. Use a shared cache (such as Redis) when running multiple workers.
 - Row-level security in PostgreSQL would add a layer for reads. It was left out because it needs a separate database role and per-request session state.
+- Signing out revokes the refresh token. An access token already issued keeps working until it expires (15 minutes by default, `JWT_ACCESS_MINUTES`). Deactivating the user or tenant, or changing the password, blocks it at once.
 - Platform audit entries are recorded in the database but do not yet have an API endpoint.

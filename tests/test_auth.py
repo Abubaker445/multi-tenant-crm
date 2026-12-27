@@ -1,10 +1,12 @@
 """Mandatory: bad tokens and deactivated tenants are locked out."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
 import jwt
 import pytest
 from django.conf import settings
+from django.db import connection
 from rest_framework.test import APIClient
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 
@@ -135,3 +137,18 @@ def test_refresh_rotates_and_logout_revokes(a):
     assert client_for(a.employee).post(f"{V1}/auth/logout/", logout).status_code == 400
     assert with_token(pair["access"]).post(f"{V1}/auth/logout/", logout).status_code == 204
     assert APIClient().post(f"{V1}/auth/refresh/", logout).status_code == 401
+
+
+@pytest.mark.django_db(transaction=True)
+def test_refresh_token_sent_many_times_at_once_works_once(a):
+    body = {"refresh": str(RefreshToken.for_user(a.admin))}
+
+    def refresh(_):
+        try:
+            return APIClient().post(f"{V1}/auth/refresh/", body).status_code
+        finally:
+            connection.close()
+
+    with ThreadPoolExecutor(8) as pool:
+        codes = sorted(pool.map(refresh, range(8)))
+    assert codes == [200] + [401] * 7

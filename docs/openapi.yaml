@@ -1068,7 +1068,8 @@ components:
       - id
     Customer:
       type: object
-      description: Refuse a client-supplied tenant instead of silently ignoring it.
+      description: Reject client-supplied tenant fields instead of silently ignoring
+        them.
       properties:
         id:
           type: string
@@ -1113,7 +1114,8 @@ components:
       - updated_at
     CustomerRequest:
       type: object
-      description: Refuse a client-supplied tenant instead of silently ignoring it.
+      description: Reject client-supplied tenant fields instead of silently ignoring
+        them.
       properties:
         name:
           type: string
@@ -1161,7 +1163,8 @@ components:
       - password
     Lead:
       type: object
-      description: Refuse a client-supplied tenant instead of silently ignoring it.
+      description: Reject client-supplied tenant fields instead of silently ignoring
+        them.
       properties:
         id:
           type: string
@@ -1232,7 +1235,8 @@ components:
       - updated_at
     LeadRequest:
       type: object
-      description: Refuse a client-supplied tenant instead of silently ignoring it.
+      description: Reject client-supplied tenant fields instead of silently ignoring
+        them.
       properties:
         title:
           type: string
@@ -1468,7 +1472,8 @@ components:
             $ref: '#/components/schemas/User'
     PatchedCustomerRequest:
       type: object
-      description: Refuse a client-supplied tenant instead of silently ignoring it.
+      description: Reject client-supplied tenant fields instead of silently ignoring
+        them.
       properties:
         name:
           type: string
@@ -1492,7 +1497,8 @@ components:
           maxLength: 5000
     PatchedLeadRequest:
       type: object
-      description: Refuse a client-supplied tenant instead of silently ignoring it.
+      description: Reject client-supplied tenant fields instead of silently ignoring
+        them.
       properties:
         title:
           type: string
@@ -1547,7 +1553,8 @@ components:
           pattern: ^[-a-zA-Z0-9_]+$
     PatchedUserRequest:
       type: object
-      description: Refuse a client-supplied tenant instead of silently ignoring it.
+      description: Reject client-supplied tenant fields instead of silently ignoring
+        them.
       properties:
         email:
           type: string
@@ -1649,7 +1656,8 @@ components:
       - refresh
     User:
       type: object
-      description: Refuse a client-supplied tenant instead of silently ignoring it.
+      description: Reject client-supplied tenant fields instead of silently ignoring
+        them.
       properties:
         id:
           type: string
@@ -1684,7 +1692,8 @@ components:
       - updated_at
     UserRequest:
       type: object
-      description: Refuse a client-supplied tenant instead of silently ignoring it.
+      description: Reject client-supplied tenant fields instead of silently ignoring
+        them.
       properties:
         email:
           type: string

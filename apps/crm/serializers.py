@@ -36,9 +36,7 @@ class CustomerSerializer(RejectTenantFieldMixin, serializers.ModelSerializer):
 class LeadSerializer(RejectTenantFieldMixin, serializers.ModelSerializer):
     customer = TenantRelatedField(queryset=Customer.objects.all(), required=False, allow_null=True)
     customer_name = serializers.CharField(source="customer.name", default=None, read_only=True)
-    assigned_to = TenantRelatedField(
-        queryset=User.objects.filter(is_active=True), required=False, allow_null=True
-    )
+    assigned_to = TenantRelatedField(queryset=User.objects.all(), required=False, allow_null=True)
     assigned_to_name = serializers.CharField(
         source="assigned_to.full_name", default=None, read_only=True
     )
@@ -65,6 +63,13 @@ class LeadSerializer(RejectTenantFieldMixin, serializers.ModelSerializer):
         ]
         read_only_fields = ["created_by"]
         extra_kwargs = {"estimated_value": {"min_value": 0}}
+
+    def validate_assigned_to(self, value):
+        # A lead may keep an assignee who was deactivated later, but not be given a new one.
+        unchanged = self.instance and value and value.pk == self.instance.assigned_to_id
+        if value and not value.is_active and not unchanged:
+            raise serializers.ValidationError("This user is deactivated.")
+        return value
 
     def validate_status(self, value):
         if self.instance is None:

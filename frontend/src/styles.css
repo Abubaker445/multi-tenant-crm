@@ -397,6 +397,10 @@ span.badge {
   display: inline-flex;
   align-items: center;
   min-height: 1.75rem;
+  white-space: nowrap;
+}
+td[data-label="Record"] {
+  white-space: nowrap;
 }
 .row-actions {
   white-space: nowrap;

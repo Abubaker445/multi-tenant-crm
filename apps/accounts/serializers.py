@@ -115,7 +115,10 @@ class LoginSerializer(serializers.Serializer):
 class RefreshSerializer(TokenRefreshSerializer):
     def validate(self, attrs):
         token = self.token_class(attrs["refresh"])
-        user = User.objects.select_related("tenant").filter(pk=token["user_id"]).first()
+        # Lock the user, so a token sent twice at once is rotated once. The parent class reads
+        # the blacklist again after this, when the first request has committed.
+        users = User.objects.select_related("tenant").select_for_update(of=("self",), no_key=True)
+        user = users.filter(pk=token["user_id"]).first()
         if user is None:
             raise AuthenticationFailed("User not found.", code="user_not_found")
         ensure_tenant_active(user)
